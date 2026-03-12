@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 50px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background: #f4f4f4; }
+    </style>
+</head>
+<body>
+    <h2>Admin Dashboard - All Feedback</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Feedback Text</th>
+                <th>Sentiment</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+    </table>
+
+    <script>
+        async function loadFeedback() {
+            const res = await fetch('/api/admin/feedback');
+            const data = await res.json();
+            const tbody = document.getElementById('tableBody');
+            
+            data.forEach(item => {
+                const row = `<tr>
+                    <td>${item.feedback_id}</td>
+                    <td>${item.text}</td>
+                    <td><strong>${item.sentiment}</strong></td>
+                </tr>`;
+                tbody.innerHTML += row;
+            });
+        }
+        loadFeedback();
+    </script>
+</body>
+</html>
